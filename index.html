@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b4bdb">
+<title>WordQuest — Create Your Own Word Game</title>
+<style>
+:root{--ink:#20213a;--muted:#6c6d83;--purple:#5b4bdb;--pink:#ff6fae;--yellow:#ffd166;--mint:#6ee7c5;--paper:#fff;--bg:#f4f3ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 5%,#ffe0ef 0,transparent 25%),radial-gradient(circle at 95% 10%,#d9f9f0 0,transparent 25%),var(--bg);min-height:100vh}
+button,input{font:inherit}.wrap{max-width:900px;margin:auto;padding:24px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:900;letter-spacing:-.5px;font-size:1.25rem}.brand span{color:var(--purple)}.group{font-size:.85rem;color:var(--muted);background:#fff9;padding:9px 13px;border-radius:99px}
+.hero,.panel{background:var(--paper);border:1px solid #ecebfa;border-radius:26px;box-shadow:0 18px 50px #30266b12}.hero{padding:clamp(24px,5vw,48px);text-align:center;position:relative;overflow:hidden}.eyebrow{display:inline-block;background:#eeeaff;color:var(--purple);font-weight:800;padding:7px 12px;border-radius:99px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.04;letter-spacing:-2px;margin:17px 0 12px}.hero p{color:var(--muted);max-width:570px;margin:0 auto 22px;line-height:1.6}.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:20px 0 25px}.chip{padding:8px 12px;border-radius:12px;font-size:.85rem;font-weight:750}.chip:nth-child(1){background:#fff0f6}.chip:nth-child(2){background:#fff6dc}.chip:nth-child(3){background:#e6fbf5}.btn{border:0;border-radius:14px;padding:13px 20px;font-weight:850;cursor:pointer;transition:.18s;min-height:48px}.btn:hover{transform:translateY(-2px)}.primary{background:var(--purple);color:white;box-shadow:0 8px 18px #5b4bdb33}.secondary{background:#f0effa;color:var(--ink)}.hidden{display:none!important}.panel{padding:clamp(20px,4vw,34px)}.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.level{font-size:.8rem;font-weight:850;padding:8px 12px;border-radius:99px;background:#eeeaff;color:var(--purple)}.score{font-weight:850;color:var(--muted)}.progress{height:9px;background:#eeedf6;border-radius:99px;overflow:hidden;margin:12px 0 25px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .25s}.qnum{font-size:.8rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em}.question{font-size:clamp(1.35rem,4vw,2rem);line-height:1.25;margin:10px 0 20px;letter-spacing:-.5px}.hint{background:#fff8e5;border-left:4px solid var(--yellow);padding:12px 14px;border-radius:10px;color:#66532a;margin-bottom:18px;font-size:.94rem}.answers{display:grid;gap:10px}.answer{border:2px solid #ecebf5;background:#fff;border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;font-weight:700;color:var(--ink);min-height:52px}.answer:hover{border-color:#b9b2f4;background:#faf9ff}.answer.selected{border-color:var(--purple);background:#f1efff}.answer.correct{border-color:#20b889;background:#eafff7}.answer.wrong{border-color:#f06b85;background:#fff0f3}.feedback{margin-top:16px;padding:14px;border-radius:13px;font-weight:700;line-height:1.5}.feedback.good{background:#e8fbf3;color:#087a55}.feedback.bad{background:#fff0f3;color:#a32c4b}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}.actions .btn{flex:1}.result{text-align:center}.bigscore{font-size:clamp(3rem,10vw,5rem);font-weight:950;color:var(--purple);letter-spacing:-3px;margin:10px}.result p{color:var(--muted);line-height:1.6}.result-badge{display:inline-block;padding:9px 15px;border-radius:99px;background:#fff4d9;font-weight:850;margin:8px}.rules{text-align:left;background:#faf9ff;border-radius:16px;padding:17px;margin:20px auto;max-width:600px}.rules li{margin:8px 0;color:#55566e;line-height:1.45}.footer{text-align:center;color:#88889b;font-size:.8rem;margin-top:20px}
+@media(min-width:700px){.answers.two{grid-template-columns:1fr 1fr}}@media(max-width:480px){.top{align-items:flex-start;flex-direction:column}.actions{flex-direction:column}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">✦ <span>WORD</span>QUEST</div><div class="group" id="groupLabel">Kelab Scrabble • Nama kumpulan</div></header>
+<main>
+<section class="hero" id="home">
+<div class="eyebrow">Create Your Own Word Game</div>
+<h1>Fikir pantas.<br><span style="color:var(--purple)">Susun kata.</span> Menang!</h1>
+<p>Uji kosa kata, ejaan dan kreativiti bahasa anda dalam cabaran mini yang menyeronokkan. Sedia untuk jadi jaguh perkataan?</p>
+<div class="chips"><span class="chip">🌱 Easy</span><span class="chip">⚡ Intermediate</span><span class="chip">🚀 Advanced</span></div>
+<button class="btn primary" id="startBtn">Start Game →</button>
+<div class="rules"><strong>📘 Cara bermain</strong><ol><li>Pilih satu jawapan bagi setiap cabaran.</li><li>Setiap jawapan betul mendapat 10 mata. Tiada markah ditolak.</li><li>Markah dipaparkan selepas setiap soalan.</li><li>Lengkapkan 10 soalan untuk melihat keputusan akhir.</li><li>Anda boleh Restart untuk mula semula pada bila-bila masa.</li></ol></div>
+</section>
+<section class="panel hidden" id="game">
+<div class="meta"><span class="level" id="level">EASY</span><span class="score" id="score">⭐ Markah: 0</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="qnum" id="qnum">CABARAN 1 / 10</div><h2 class="question" id="question"></h2>
+<div class="hint" id="hint"></div><div class="answers" id="answers"></div>
+<div id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="btn secondary" id="restartBtn">↻ Restart</button><button class="btn primary" id="nextBtn" disabled>Next →</button></div>
+</section>
+<section class="panel result hidden" id="result">
+<div class="eyebrow">Permainan selesai</div><h1>Hebat, pemain!</h1><div class="bigscore" id="finalScore">0/100</div><div class="result-badge" id="rating">Teruskan berlatih!</div><p id="summary"></p><button class="btn primary" id="againBtn">Play Again ↻</button>
+</section>
+</main><div class="footer">WORDQUEST • Kumpulan 4 • Scrabble dan Cabaran Bahasa</div>
+</div>
+<script>
+// Ubah dua nilai ini untuk menyesuaikan projek kumpulan anda.
+const GROUP_NAME = "Kumpulan 4";
+const THEME = "Scrabble dan Cabaran Bahasa";
+document.getElementById("groupLabel").textContent = "Kelab Scrabble • " + GROUP_NAME;
+document.title = "WordQuest — " + THEME;
+
+const questions = [
+{level:"Easy",q:"Pilih perkataan yang dieja dengan betul.",hint:"Semak penggunaan huruf vokal.",opts:["Aktiviti","Aktivety","Aktivitti","Aktivitiiy"],a:0,why:"Ejaan baku yang betul ialah “aktiviti”."},
+{level:"Easy",q:"Apakah antonim bagi perkataan “rajin”?",hint:"Cari perkataan yang membawa maksud berlawanan.",opts:["Tekun","Malas","Cekap","Bijak"],a:1,why:"Antonim “rajin” ialah “malas”."},
+{level:"Easy",q:"Pilih kata nama dalam ayat: “Aina membaca buku di perpustakaan.”",hint:"Kata nama merujuk orang, tempat atau benda.",opts:["Membaca","Di","Buku","Dengan"],a:2,why:"“Buku” ialah kata nama; “Aina” dan “perpustakaan” juga kata nama."},
+{level:"Intermediate",q:"Pilih simpulan bahasa yang bermaksud seseorang yang suka membantu.",hint:"Fikirkan ungkapan yang menggambarkan sikap suka menolong.",opts:["Ringan tulang","Kaki bangku","Panjang tangan","Batu api"],a:0,why:"“Ringan tulang” bermaksud rajin bekerja atau suka membantu."},
+{level:"Intermediate",q:"Yang manakah ayat gramatis?",hint:"Perhatikan kesesuaian subjek dan predikat.",opts:["Mereka sedang berbincang tentang projek itu.","Mereka sedang berbincang akan projek itu.","Mereka sedang bincang tentang projek itu semua.","Mereka berbincang sedang projek itu."],a:0,why:"Ayat “Mereka sedang berbincang tentang projek itu” gramatis."},
+{level:"Intermediate",q:"Apakah maksud peribahasa “bagai aur dengan tebing”?",hint:"Hubungan dua pihak yang saling memerlukan.",opts:["Suka bertengkar","Saling membantu","Mementingkan diri","Bekerja bersendirian"],a:1,why:"Peribahasa ini menggambarkan hubungan yang saling membantu."},
+{level:"Advanced",q:"Pilih perkataan yang paling hampir maksudnya dengan “pragmatik”.",hint:"Sesuatu yang mengutamakan tindakan dan keadaan sebenar.",opts:["Praktikal","幻想","Mustahil","Kabur"],a:0,why:"“Praktikal” paling hampir dengan maksud “pragmatik” dalam konteks ini."},
+{level:"Advanced",q:"Kenal pasti gaya bahasa dalam frasa “angin malam berbisik di jendela”.",hint:"Alam diberikan perlakuan manusia.",opts:["Hiperbola","Personifikasi","Simile","Metafora"],a:1,why:"Personifikasi memberikan sifat atau perlakuan manusia kepada benda bukan manusia."},
+{level:"Advanced",q:"Pilih ayat yang menggunakan kata pemeri dengan betul.",hint:"“Ialah” lazimnya hadir sebelum frasa nama; “adalah” sebelum frasa adjektif atau sendi nama.",opts:["Matlamat utama kami adalah kejayaan.","Warna kegemarannya ialah biru.","Keputusan itu ialah sangat baik.","Rumah itu adalah kepunyaan Ali."],a:1,why:"“Warna kegemarannya ialah biru” menggunakan “ialah” sebelum frasa nama."},
+{level:"Advanced",q:"Susun idea ini mengikut urutan paling logik: (1) Kesimpulannya, membaca membawa banyak manfaat. (2) Membaca dapat menambah ilmu. (3) Oleh itu, amalan membaca wajar dipupuk.",hint:"Mulakan dengan isi, kemudian huraian/penegasan, dan akhir sekali kesimpulan.",opts:["2 → 3 → 1","1 → 2 → 3","3 → 1 → 2","2 → 1 → 3"],a:0,why:"Urutan 2 → 3 → 1 membina isi, penegasan dan kesimpulan dengan lancar."}
+];
+let index=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function show(id){["home","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function start(){index=0;score=0;show("game");render();}
+function render(){const q=questions[index];answered=false;$("level").textContent=q.level.toUpperCase();$("qnum").textContent=`CABARAN ${index+1} / ${questions.length}`;$("question").textContent=q.q;$("hint").textContent="💡 "+q.hint;$("score").textContent="⭐ Markah: "+score;$("bar").style.width=(index/questions.length*100)+"%";$("feedback").innerHTML="";$("nextBtn").disabled=true;$("nextBtn").textContent=index===questions.length-1?"Lihat keputusan →":"Next →";$("answers").className="answers "+(q.opts.length===4?"two":"");$("answers").innerHTML="";q.opts.forEach((opt,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+opt;b.addEventListener("click",()=>choose(i));$("answers").appendChild(b);});}
+function choose(i){if(answered)return;answered=true;const q=questions[index],buttons=[...document.querySelectorAll(".answer")],ok=i===q.a;if(ok)score+=10;buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("correct");else if(j===i)b.classList.add("wrong");});$("score").textContent="⭐ Markah: "+score;$("feedback").className="feedback "+(ok?"good":"bad");$("feedback").textContent=(ok?"✓ Betul! +10 mata. ":"✕ Belum tepat. +0 mata. ")+q.why;$("nextBtn").disabled=false;}
+function next(){if(!answered)return;if(index<questions.length-1){index++;render();}else finish();}
+function finish(){show("result");$("finalScore").textContent=score+"/100";let rating=score>=90?"🏆 Pakar Kata!":score>=70?"🌟 Hebat!":score>=50?"👏 Usaha yang baik!":"🌱 Terus berlatih!";$("rating").textContent=rating;$("summary").textContent=`Anda menjawab ${score/10} daripada 10 cabaran dengan betul. Terima kasih kerana bermain WordQuest!`;}
+$("startBtn").addEventListener("click",start);$("restartBtn").addEventListener("click",start);$("nextBtn").addEventListener("click",next);$("againBtn").addEventListener("click",start);
+</script>
+</body>
+</html>
